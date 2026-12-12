@@ -32,17 +32,29 @@
                 switch (val)
                 {
                     case "1":
-                        // Del 1 - läs in temperaturen. ReadLine ger text, så den görs om till ett tal med Parse.
+                        // Del 1 - läs in temperaturen
                         Console.WriteLine();
                         Console.Write("Ange temperatur i °C: ");
-                        temperatur = double.Parse(Console.ReadLine());
+
+                        // TryParse försöker göra om texten till ett tal.
+                        // Går det inte (t.ex. om man skriver bokstäver) får man försöka igen.
+                        while (!double.TryParse(Console.ReadLine(), out temperatur))
+                        {
+                            Console.Write("Fel! Skriv ett tal, t.ex. -10: ");
+                        }
 
                         // Fråga om vinden anges i km/h eller m/s
                         Console.WriteLine("Vind i (1) km/h eller (2) m/s");
                         Console.Write("Välj 1 eller 2: ");
                         string enhet = Console.ReadLine();
 
-                        // Läs in vindhastigheten med rätt enhet i instruktionen
+                        while (enhet != "1" && enhet != "2")
+                        {
+                            Console.Write("Fel! Välj 1 eller 2: ");
+                            enhet = Console.ReadLine();
+                        }
+
+                        // Läs in vindhastigheten
                         if (enhet == "1")
                         {
                             Console.Write("Ange vindhastighet i km/h: ");
@@ -51,7 +63,11 @@
                         {
                             Console.Write("Ange vindhastighet i m/s: ");
                         }
-                        vindhastighet = double.Parse(Console.ReadLine());
+
+                        while (!double.TryParse(Console.ReadLine(), out vindhastighet))
+                        {
+                            Console.Write("Fel! Skriv ett tal, t.ex. 10: ");
+                        }
 
                         // Formeln behöver km/h, så m/s räknas om (m/s * 3.6 = km/h)
                         if (enhet == "2")
@@ -72,6 +88,24 @@
                         // Skriver ut WCT med en decimal (F1)
                         Console.WriteLine();
                         Console.WriteLine("    Wind chill-faktorn är " + wct.ToString("F1") + " grader.");
+
+                        // Del 4 - if-else-kedja som säger hur kallt det är
+                        if (wct > -25)
+                        {
+                            Console.WriteLine("    Klassificering: Kallt");
+                        }
+                        else if (wct >= -35)
+                        {
+                            Console.WriteLine("    Klassificering: Mycket kallt");
+                        }
+                        else if (wct >= -60)
+                        {
+                            Console.WriteLine("    Klassificering: Risk för frostskada");
+                        }
+                        else
+                        {
+                            Console.WriteLine("    Klassificering: Stor risk för frostskada");
+                        }
                         break;
 
                     case "2":
